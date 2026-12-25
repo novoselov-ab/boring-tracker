@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(Store.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.hasVerticalBar) private var hasVerticalBar
     @AppStorage(LogSheet.lastGroupKey) private var lastGroup = ""
     @State private var logging: LogSheet.Target?
     @State private var loggingAgain = false
@@ -71,15 +72,18 @@ struct HomeView: View {
                     if offersUndo {
                         UndoBar(offersDeletion: false)
                     }
-                    logBar
+                    if canLog, !hasVerticalBar { logBar }
                 }
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink(value: Route.settings) {
-                        Image(systemName: "gearshape")
+                        // Title and icon both: iPhone Duo stacks the bar down
+                        // the side of the screen, and only moves items that
+                        // have the two.
+                        Label("Settings", systemImage: "gearshape")
                     }
-                    .accessibilityLabel("Settings")
+                    .labelStyle(.iconOnly)
                     .navBarAccent()
                 }
                 ToolbarItem(placement: .topBarTrailing) {
@@ -89,6 +93,7 @@ struct HomeView: View {
                     .labelStyle(.iconOnly)
                     .navBarAccent()
                 }
+                if canLog, hasVerticalBar { sideBarLogItems }
             }
             .navigationDestination(for: Route.self) { route in
                 switch route {
@@ -133,6 +138,15 @@ struct HomeView: View {
         }
         // Below the block above, which is entirely about that `task`'s clock.
         .logHaptic(loggedNow)
+        // On home rather than inside `RepeatView`: the sheet stops updating the
+        // moment it is dismissed, so the one signal that has to arrive cannot
+        // hang off a view being torn down.
+        //
+        // **The same buzz for a partial repeat**, deliberately (raised in
+        // review). The honest wording is already on screen at the same instant,
+        // in the undo bar: "Logged 1 of 2 again". A second haptic meaning
+        // "partly" would be a vocabulary of two buzzes nobody is going to learn.
+        .logHaptic(loggedAgain)
     }
 
     /// Whether the Log again disc is saying "written".
@@ -181,61 +195,86 @@ struct HomeView: View {
     /// floating in the middle of 70pt of air beside a 50pt pill. Five
     /// alternatives were rendered and photographed and the user picked this one;
     /// the pill goes 292 to 312.
-    ///
+    private var logBar: some View {
+        HStack(spacing: 8) {
+            // Unlike a card's small +, this opens the last-used group
+            // rather than this row's.
+            Button(action: logLastGroup) {
+                Label("Log", systemImage: "plus")
+                    .frame(maxWidth: .infinity)
+                    // Inside the label, because that is where a
+                    // `.disabled` outside can still reach it.
+                    .onAccentFill()
+            }
+            // `.accentPill`, not `.borderedProminent` with a tint. The
+            // fill is the same and so are the metrics, measured either side
+            // of the change; what a tint could not reach is the pressed
+            // state, which iOS drew 1.08:1 against rest in dark mode and in
+            // the opposite direction from every other accent fill on this
+            // screen (docs/TODO.md item 26).
+            .buttonStyle(.accentPill)
+            .controlSize(.large)
+            Button { loggingAgain = true } label: {
+                RepeatDisc(diameter: 50, glyph: 20, confirmed: isConfirming)
+            }
+            // `.accentFill` rather than `.plain`, so the disc reads the
+            // press and recedes to `Color.accentFillPressed`.
+            .buttonStyle(.accentFill)
+            .accessibilityLabel("Log again")
+        }
+        .frame(maxWidth: horizontalSizeClass == .regular ? 440 : .infinity)
+        .padding(.horizontal)
+        .padding(.vertical, 6)
+        // The inset is reserved across the full width, so the bar has to
+        // span it. Backing only the constrained buttons left the list
+        // scrolling through untinted gutters either side of it on a
+        // regular-width screen.
+        .frame(maxWidth: .infinity)
+        .background(.bar)
+    }
+
     /// **Gated on there being a group the keypad can open**, not on there being
     /// trackers at all. A home screen of nothing but `lastTime` trackers has
-    /// both of these controls dead — no fields for the pill to show, nothing
-    /// repeatable behind the disc — so the bar goes away instead and each card's
-    /// own + is the whole of logging.
-    @ViewBuilder
-    private var logBar: some View {
-        if store.groupToLog(preferring: lastGroup) != nil {
-            HStack(spacing: 8) {
-                // Unlike a card's small +, this opens the last-used group
-                // rather than this row's.
-                Button(action: logLastGroup) {
-                    Label("Log", systemImage: "plus")
-                        .frame(maxWidth: .infinity)
-                        // Inside the label, because that is where a
-                        // `.disabled` outside can still reach it.
-                        .onAccentFill()
-                }
-                // `.accentPill`, not `.borderedProminent` with a tint. The
-                // fill is the same and so are the metrics, measured either side
-                // of the change; what a tint could not reach is the pressed
-                // state, which iOS drew 1.08:1 against rest in dark mode and in
-                // the opposite direction from every other accent fill on this
-                // screen (docs/TODO.md item 26).
-                .buttonStyle(.accentPill)
-                .controlSize(.large)
-                Button { loggingAgain = true } label: {
-                    RepeatDisc(diameter: 50, glyph: 20, confirmed: isConfirming)
-                }
-                // `.accentFill` rather than `.plain`, so the disc reads the
-                // press and recedes to `Color.accentFillPressed`.
-                .buttonStyle(.accentFill)
-                .accessibilityLabel("Log again")
-                // On home rather than inside `RepeatView`: the sheet stops
-                // updating the moment it is dismissed, so the one signal that
-                // has to arrive cannot hang off a view being torn down.
-                //
-                // **The same buzz for a partial repeat**, deliberately (raised
-                // in review). The honest wording is already on screen at the
-                // same instant, in the undo bar directly above this: "Logged 1
-                // of 2 again". A second haptic meaning "partly" would be a
-                // vocabulary of two buzzes nobody is going to learn.
-                .logHaptic(loggedAgain)
+    /// both log controls dead — no fields for Log to show, nothing repeatable
+    /// behind Log again — so they go away instead and each card's own + is the
+    /// whole of logging.
+    private var canLog: Bool {
+        store.groupToLog(preferring: lastGroup) != nil
+    }
+
+    /// The same two actions where the bar runs down the side of the screen.
+    /// `.bottomBar` is its lower end, so they stay under the thumb, with Log
+    /// lowest and the only one filled.
+    @ToolbarContentBuilder
+    private var sideBarLogItems: some ToolbarContent {
+        ToolbarItem(placement: .bottomBar) {
+            Button { loggingAgain = true } label: {
+                Label("Log again", systemImage: isConfirming ? "checkmark" : RepeatDisc.symbol)
             }
-            .frame(maxWidth: horizontalSizeClass == .regular ? 440 : .infinity)
-            .padding(.horizontal)
-            .padding(.vertical, 6)
-            // The inset is reserved across the full width, so the bar has to
-            // span it. Backing only the constrained buttons left the list
-            // scrolling through untinted gutters either side of it on a
-            // regular-width screen.
-            .frame(maxWidth: .infinity)
-            .background(.bar)
+            .labelStyle(.iconOnly)
+            .navBarAccent()
         }
+        #if compiler(>=6.4)
+        if #available(iOS 27.1, *) {
+            // Drawn here rather than left to the bar, which makes every
+            // standard item the same circle whatever its label's frame. A
+            // custom view is horizontal-only until it says otherwise.
+            ToolbarItem(placement: .bottomBar) {
+                Button(action: logLastGroup) {
+                    Image(systemName: "plus")
+                        .font(.title3.weight(.semibold))
+                        .onAccentFill()
+                        .frame(width: 48, height: 112)
+                        .accentFilled(.capsule)
+                        .contentShape(.capsule)
+                }
+                .buttonStyle(.accentFill)
+                .accessibilityLabel("Log")
+            }
+            .axisBehavior(.verticalPreferred)
+            .sharedBackgroundVisibility(.hidden)
+        }
+        #endif
     }
 
     /// What a card's + does. For a `lastTime` tracker it is the entire
@@ -745,4 +784,17 @@ struct NoticeRow: View {
         file: StoreFile(directory: URL.temporaryDirectory.appending(path: "preview"))
     )
     return HomeView().environment(store)
+}
+
+private extension EnvironmentValues {
+    /// Whether the system is stacking the bar down the side of the screen, as
+    /// iPhone Duo does. The system's answer rather than the device's: an open
+    /// Duo held upright has an ordinary bar across the top.
+    var hasVerticalBar: Bool {
+        // CI builds with Xcode 26, whose SDK has no such property.
+        #if compiler(>=6.4)
+        if #available(iOS 27.1, *) { return toolbarVerticalEdge != nil }
+        #endif
+        return false
+    }
 }

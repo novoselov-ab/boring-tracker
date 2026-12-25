@@ -23,14 +23,49 @@ current devices.
 
 The same `NavigationStack` serves iPhone and iPad. On iPad, lists and forms
 have a centered 640pt maximum width; narrower windows use the space available.
-The width modifier branches only on device idiom, which does not change during
-resizing, so a size-class change does not replace navigation or form state.
+The width modifier applies the same frames on every device, so a size-class
+change does not replace navigation or form state; below 640pt the cap is inert.
 Backgrounds and bottom safe-area bars span the window; home's existing 440pt
 regular-width action row stays in place, and Welcome's Start gets the same cap.
 
 Sheets and decimal input remain native. Log and Log again offer an iPad-only
 Close button; iPhone keeps its existing sheet chrome and portrait orientation.
 The iPad family supports all four orientations. No document or store change.
+
+## iPhone Duo
+
+Closed, it is an iPhone. Open, it is a phone with a regular-width screen, so it
+gets the iPad's centered column — by width, not by `userInterfaceIdiom`, which
+still says phone. Opening and closing changes the size class while the app is
+running, so nothing may switch view structure on it.
+
+**The SDK decides how much of the screen the app gets**, per
+[Apple's guide](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo)
+and [talk](https://developer.apple.com/videos/play/tech-talks/111461/): built
+with Xcode 26 it does not extend under the status bar and camera, and the 27.1
+SDK is what gives it the whole display and the vertical bars. A release meant
+for Duo has to be built with Xcode 27.1 or later.
+Vertical bars only take items with both a title and an icon, so a toolbar
+button that should move there is a `Label`.
+
+**It rotates when closed, and no other iPhone does**, so it can stand like a
+tent. Info.plist has one orientation list for every iPhone and it stays
+portrait; `OrientationDelegate` widens it at runtime for a screen of Duo's
+shape. The plist still governs launch.
+
+**Where the bar is vertical, home's Log and Log again move into it**, at its
+lower end, and the bottom bar goes away. That follows the system's
+`toolbarVerticalEdge`, not the device: an open Duo held upright has an ordinary
+top bar and keeps the bottom buttons. The bar draws every standard item as the
+same circle, so the tall Log pill is a custom view, which has to opt in with
+`.axisBehavior(.verticalPreferred)`. All of it is behind `#if compiler(>=6.4)`
+because CI builds with Xcode 26.
+
+**Checked on the iPhone Duo simulator, iOS 27.3, on 2026-12-25**, then
+run on a real one. On the simulator: home closed, open, and both ways round in landscape; opening and
+closing with a number half typed, which kept the number and the focus; rotating
+with the log sheet up; History partly folded. Rotate with Device Hub's button:
+`devicectl device orientation set` reported success and the app did not turn.
 
 ## Storage: a JSON file
 

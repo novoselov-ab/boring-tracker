@@ -617,6 +617,11 @@ native sheets and system number input. Narrow windows adapt to their available
 width. iPhone remains primary and its UI is unchanged; iPad gains no separate
 features or navigation model. Log and Log again have a Close control on iPad.
 
+An open iPhone Duo gets the same centered column. Closed, it is an iPhone that
+also works in landscape. Where the system runs the bar down the side, Log and
+Log again sit at the bottom of it instead of along the bottom of the screen:
+Log a tall pill, Log again a small circle above it.
+
 ## First launch
 
 The app is useful immediately or the promise is broken. Up to 1.0 that meant
