@@ -4,6 +4,8 @@ import UIKit
 @main
 struct BoringTrackerApp: App {
 
+    @UIApplicationDelegateAdaptor private var orientation: OrientationDelegate
+
     /// Loaded synchronously, before the first frame: an async gate here would
     /// flash an empty home screen for longer than reading the file takes.
     @State private var store = Store()

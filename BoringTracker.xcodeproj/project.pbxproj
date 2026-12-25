@@ -38,6 +38,7 @@
 		6D30109F8D99D25059652053 /* UndoBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A41B0D09D319C37A1FF6883 /* UndoBar.swift */; };
 		72A057B7838BFB3294CDFB12 /* ExportFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43E25A93ECF6643CE4AFD002 /* ExportFile.swift */; };
 		737420A5E684C8E7BD91B083 /* StarterTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6622039E72BC93640340B741 /* StarterTracker.swift */; };
+		770020250C603C757D333673 /* OrientationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0572194EDE047EA8E90F2C70 /* OrientationTests.swift */; };
 		77B806464D7C20CCA40A15D6 /* CSVExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E0A0DE3F96DEB301CDEB86 /* CSVExport.swift */; };
 		89E8D750F3D2ED2586B5E816 /* NumberInputTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F34ADAEE0EB8F446DDF5A80 /* NumberInputTests.swift */; };
 		8FA255923F28B29CD6E4C298 /* ReadableContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 233A035349CAACA06983FBD4 /* ReadableContent.swift */; };
@@ -53,6 +54,7 @@
 		BFA542335CD8266627F4299C /* TrackerEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59216142E80C1D1498852B21 /* TrackerEditor.swift */; };
 		C156CD42E49B7C468483B502 /* StoreFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00747A2D2ACDB434137D0C82 /* StoreFile.swift */; };
 		C1EC00BD3505840A603072E4 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F3527A089CF0B0FAC76A00 /* AboutView.swift */; };
+		CB9E79D5D3BA47D9AFAA94DA /* Orientation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1FE5F535C33DC1422A9CE5A /* Orientation.swift */; };
 		D11F5992161D57E1C95EAD4B /* ChartData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8C7B4E5F316CB7FDA51BE52 /* ChartData.swift */; };
 		D3EF76E3C369AB8F8B0CA643 /* CSVExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B8C3613C99FFF55FC53AFE4 /* CSVExportTests.swift */; };
 		D69D1A87892279F161654467 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4010498F64E2147438126D2C /* StoreTests.swift */; };
@@ -78,6 +80,7 @@
 /* Begin PBXFileReference section */
 		00747A2D2ACDB434137D0C82 /* StoreFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreFile.swift; sourceTree = "<group>"; };
 		04CFCCEF33B5C6690E3B4953 /* EntryEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryEditor.swift; sourceTree = "<group>"; };
+		0572194EDE047EA8E90F2C70 /* OrientationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrientationTests.swift; sourceTree = "<group>"; };
 		084EE3BDCCB999971A7495D1 /* Entry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Entry.swift; sourceTree = "<group>"; };
 		0A22F059BD5EF1A314EC3AF2 /* HistoryItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryItem.swift; sourceTree = "<group>"; };
 		0D21F9B9F86129F67E210378 /* BoringTracker.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BoringTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -135,6 +138,7 @@
 		CECB67213A9E9B62A18C2139 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		CF11C76122F09E007BCACADE /* DayBoundaryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayBoundaryTests.swift; sourceTree = "<group>"; };
 		DE5DE9485BC9CD75B94EFB3C /* StoreMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreMigration.swift; sourceTree = "<group>"; };
+		E1FE5F535C33DC1422A9CE5A /* Orientation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Orientation.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -164,6 +168,7 @@
 				83F89C1B8254B28F95A91F7C /* LastTimeTests.swift */,
 				9294BF10816F1BD93987BC0B /* MergeTests.swift */,
 				5F34ADAEE0EB8F446DDF5A80 /* NumberInputTests.swift */,
+				0572194EDE047EA8E90F2C70 /* OrientationTests.swift */,
 				9C0ADCD149B1C513DBDA3274 /* PersistenceTests.swift */,
 				5E1EDF5A3BEDAB08D1FAE73B /* RepeatTests.swift */,
 				69DA2DD12CE8CA21818DB024 /* SaverTests.swift */,
@@ -215,6 +220,7 @@
 				BD1685BCF244DBCB15D66573 /* ExportName.swift */,
 				0A22F059BD5EF1A314EC3AF2 /* HistoryItem.swift */,
 				448B1DFA3C2C0226744A5DD7 /* NumberInput.swift */,
+				E1FE5F535C33DC1422A9CE5A /* Orientation.swift */,
 			);
 			path = Support;
 			sourceTree = "<group>";
@@ -395,6 +401,7 @@
 				6B57D79A245A869FCD38FA05 /* LogSheet.swift in Sources */,
 				54E0DE5065D25C74BD831D6F /* NumberInput.swift in Sources */,
 				47C76B6F592E98941C6192D3 /* OnAccent.swift in Sources */,
+				CB9E79D5D3BA47D9AFAA94DA /* Orientation.swift in Sources */,
 				8FA255923F28B29CD6E4C298 /* ReadableContent.swift in Sources */,
 				F3CA641D45F0D2640F1FF9ED /* RepeatView.swift in Sources */,
 				32245FC6C0435A51268621ED /* RowPress.swift in Sources */,
@@ -431,6 +438,7 @@
 				48121159423FFB875345C9A3 /* LastTimeTests.swift in Sources */,
 				FC7CEDE59CFB7B5247178990 /* MergeTests.swift in Sources */,
 				89E8D750F3D2ED2586B5E816 /* NumberInputTests.swift in Sources */,
+				770020250C603C757D333673 /* OrientationTests.swift in Sources */,
 				949CC7AB41FE6C6546BCBD70 /* PersistenceTests.swift in Sources */,
 				03833446C3D2C4A1FD11EE22 /* RepeatTests.swift in Sources */,
 				9EFE745A11182762A8E629A2 /* SaverTests.swift in Sources */,

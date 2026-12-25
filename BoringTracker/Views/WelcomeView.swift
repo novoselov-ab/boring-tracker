@@ -127,7 +127,7 @@ struct WelcomeView: View {
         .buttonStyle(.accentPill)
         .controlSize(.large)
         .disabled(chosen.isEmpty)
-        .frame(maxWidth: UIDevice.current.userInterfaceIdiom == .pad ? 440 : .infinity)
+        .frame(maxWidth: 440)
         .padding(.horizontal)
         .padding(.vertical, 6)
         .frame(maxWidth: .infinity)
